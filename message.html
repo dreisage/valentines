@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Send Valentine Message ❤️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
+    
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url("heart-bg.jpg");
+            background-size: cover;
+            font-family: "Pixelify Sans", sans-serif;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .message-container {
+            width: 90%;
+            max-width: 500px;
+            background-color: rgba(255, 240, 240, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 3px solid #ffb6b6;
+        }
+
+        h1 {
+            color: #d44b4b;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #ffe0e0;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed #ffb6b6;
+            padding-bottom: 15px;
+        }
+
+        .heart-decoration {
+            font-size: 40px;
+            margin: 10px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        #contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #d44b4b;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb6b6;
+            border-radius: 12px;
+            font-family: "Pixelify Sans", sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            background-color: white;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+        }
+
+        button {
+            padding: 15px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: "Pixelify Sans", sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            border: 2px solid #ff4f4f;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background-color: #ff4f4f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #form-status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            display: none;
+        }
+
+        #form-status.success {
+            display: block;
+            background-color: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        #form-status.error {
+            display: block;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .back-link {
+            margin-top: 25px;
+            display: inline-block;
+            color: #ff6b6b;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 20px;
+            border: 2px solid #ffb6b6;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background-color: #ffb6b6;
+            color: white;
+        }
+
+        .emoji-bg {
+            font-size: 24px;
+            margin: 10px 0;
+            opacity: 0.8;
+        }
+
+        .required::after {
+            content: " *";
+            color: #ff4444;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="message-container">
+        <div class="heart-decoration">❤️ 💌 ❤️</div>
+        <h1>Send Your Valentine's Message</h1>
+        <p class="subtitle">Make their heart flutter with your words ✨</p>
+        
+        <div class="emoji-bg">
+            <span>🐱</span> <span>🌸</span> <span>💝</span> <span>🐱</span>
+        </div>
+
+        <form id="contact-form">
+            <div class="form-group">
+                <label class="required">Your Name</label>
+                <input type="text" id="from_name" name="from_name" 
+                       placeholder="e.g., Your Sweetheart" required 
+                       value="Your Valentine" />
+            </div>
+
+            <div class="form-group">
+                <label class="required">Your Valentine's Email</label>
+                <input type="email" id="to_email" name="to_email" 
+                       placeholder="e.g., love@example.com" required />
+            </div>
+
+            <div class="form-group">
+                <label class="required">Your Heartfelt Message</label>
+                <textarea id="message" name="message" 
+                          placeholder="Write something sweet... 💕" 
+                          rows="5" required>You make my heart purr! Can't wait to see you at 7pm! ❤️</textarea>
+            </div>
+
+            <button type="submit">
+                Send with Love 💌
+            </button>
+        </form>
+
+        <div id="form-status"></div>
+
+        <a href="index.html" class="back-link">
+            ← Back to Valentine Letter
+        </a>
+    </div>
+
+    <script>
+        // Initialize EmailJS
+        (function() {
+            emailjs.init("KKHcW_yUnV1qVbj9u"); // Your public key
+        })();
+
+        // Handle form submission
+        document.getElementById("contact-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            const statusDiv = document.getElementById("form-status");
+            statusDiv.className = "";
+            statusDiv.textContent = "💌 Sending your message...";
+            statusDiv.style.display = "block";
+            
+            // Prepare template parameters
+            const templateParams = {
+                from_name: document.getElementById("from_name").value,
+                to_email: document.getElementById("to_email").value,
+                message: document.getElementById("message").value,
+                reply_to: document.getElementById("to_email").value,
+                date: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric'
+                })
+            };
+
+            // Send email using EmailJS
+            emailjs.send('service_jmu8sm8', 'template_shofmco', templateParams)
+                .then(function(response) {
+                    statusDiv.className = "success";
+                    statusDiv.textContent = "✅ Message sent successfully! Your Valentine will receive it soon!";
+                    
+                    // Reset form
+                    document.getElementById("contact-form").reset();
+                    
+                    // Pre-fill the name field with default
+                    document.getElementById("from_name").value = "Your Valentine";
+                    
+                    console.log("SUCCESS!", response.status, response.text);
+                }, function(error) {
+                    statusDiv.className = "error";
+                    statusDiv.textContent = "❌ Failed to send message. Please try again!";
+                    console.error("EmailJS Error:", error);
+                });
+        });
+
+        // Add cute placeholder behavior
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
